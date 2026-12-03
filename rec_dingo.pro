@@ -10,12 +10,15 @@ macx {
     CONFIG += sdk_no_version_check
     # Homebrew's opencv@4 is keg-only (not symlinked into /opt/homebrew), so it isn't on
     # pkg-config's default search path the way the Linux build's link_pkgconfig expects -
-    # link against it directly instead.
+    # link against it directly instead. FFTW is taken from its own Homebrew folder too, not from
+    # /opt/homebrew/include|lib: /opt/homebrew/lib also holds Homebrew's Qt, and Qt Creator puts the
+    # project's library folders on DYLD_FRAMEWORK_PATH when it runs the app - which made macOS load
+    # Homebrew's QtCore instead of the Qt the app was built with ("Symbol not found: _qt_version_tag").
     INCLUDEPATH += /opt/homebrew/opt/opencv@4/include/opencv4 \
                    /opt/homebrew/opt/opencv@4/include \
-                   /opt/homebrew/include
+                   /opt/homebrew/opt/fftw/include
     LIBS += -L/opt/homebrew/opt/opencv@4/lib \
-            -L/opt/homebrew/lib \
+            -L/opt/homebrew/opt/fftw/lib \
             -framework Accelerate \
             -lopencv_core \
             -lopencv_highgui \
